@@ -15,7 +15,7 @@ except Exception as e:
 # sys.exit(0)
 
 # Initialize the ApifyClient with Apify API token
-client = ApifyClient("apify_api_key")
+client = ApifyClient(apify_api_key)
 
 # Prepare the Actor input
 with open("gmap_reviews_scraper_input.json", "r", encoding="utf-8") as file:
