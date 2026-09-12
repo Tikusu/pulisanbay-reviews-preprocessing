@@ -4,3 +4,6 @@
 .venv/
 
 .freebuff
+
+# dataset
+*.csv
