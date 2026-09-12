@@ -1,0 +1,23 @@
+{
+  "language": "en",
+  "personalData": true,
+  "reviewsOrigin": "all",
+  "reviewsSort": "newest",
+  "startUrls": [
+    {
+      "url": "https://www.google.com/maps/place/The+Pulisan/@1.6789039,125.1530415,731m/data=!3m1!1e3!4m9!3m8!1s0x3287b3d95fe11dc5:0xf326f147c897d20!5m2!4m1!1i2!8m2!3d1.6806459!4d125.1575537!16s%2Fg%2F11s8jw79vr?entry=ttu&g_ep=EgoyMDI2MDkwOC4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "url": "https://www.google.com/maps/place/KEK+Pariwisata+Likupang/@1.6794275,125.1530493,636m/data=!3m1!1e3!4m6!3m5!1s0x3287b3b225f71191:0xe96d6bb768da8c59!8m2!3d1.6777944!4d125.1521127!16s%2Fg%2F11hzstfh14?entry=ttu&g_ep=EgoyMDI2MDkwOS4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "url": "https://www.google.com/maps/place/Bukit+Savana+Pulisan/@1.6787148,125.1526268,636m/data=!3m1!1e3!4m6!3m5!1s0x3287b393aff99b0f:0xba3d48ddf0ee2322!8m2!3d1.6793692!4d125.1522821!16s%2Fg%2F11gfhbhhtq?entry=ttu&g_ep=EgoyMDI2MDkwOS4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "url": "https://www.google.com/maps/place/Amphitheater+Pulisan+Bay/@1.6787148,125.1526268,636m/data=!3m1!1e3!4m6!3m5!1s0x3287b38212cd27d1:0x15ee44460adb67bd!8m2!3d1.6787049!4d125.1526615!16s%2Fg%2F11vb959qtt?entry=ttu&g_ep=EgoyMDI2MDkwOS4wIKXMDSoASAFQAw%3D%3D"
+    },
+    {
+      "url": "https://www.google.com/maps/place/Pulisan+Beach/@1.6787148,125.1526268,636m/data=!3m1!1e3!4m6!3m5!1s0x3287b3904e2eb513:0xfa3b69542b482d5c!8m2!3d1.680264!4d125.1576169!16s%2Fg%2F11cjhkwlv8?entry=ttu&g_ep=EgoyMDI2MDkwOS4wIKXMDSoASAFQAw%3D%3D"
+    }
+  ]
+}
