@@ -11,7 +11,7 @@ def place_name(search_string):
 
 
 rows = list(csv.DictReader(open(SRC, encoding="utf-8")))
-en = [r for r in rows if r["originalLanguage"] == "en" and r["text"].strip() and r["stars"]]
+en = [r for r in rows if r["originalLanguage"] == "en" and r["text"].strip()]
 
 out = []
 for i, r in enumerate(en):
@@ -32,6 +32,8 @@ with open(OUT, "w", newline="", encoding="utf-8") as f:
 
 # self-check
 assert len(out) > 0 and all(o["sentence"].strip() for o in out)
-assert {o["stars"] for o in out} <= {"1", "2", "3", "4", "5"}
+assert len({o["stars"] for o in out} - {"1", "2", "3", "4", "5", ""}) == 0
+stars_ok = {o["stars"] for o in out} <= {"1", "2", "3", "4", "5"}
 print(f"{len(en)} reviews -> {len(out)} sentences -> {OUT}")
 print("by place:", {p: sum(1 for o in out if o["place"] == p) for p in {o["place"] for o in out}})
+print("star-null reviews:", sum(1 for r in en if not r["stars"]))
