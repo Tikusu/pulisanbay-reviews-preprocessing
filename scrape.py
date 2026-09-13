@@ -1,19 +1,14 @@
 import csv
 import json
 import os
-import sys
 
 from apify_client import ApifyClient
 from dotenv import load_dotenv
 
 # Load api key from .env
-try:
-    load_dotenv()
-    apify_api_key = os.getenv("APIFY_API_KEY")
-except Exception as e:
-    print("Failed to get API key from `.env`:\n", e)
+load_dotenv()
+apify_api_key = os.getenv("APIFY_API_KEY")
 
-# sys.exit(0)
 
 # Initialize the ApifyClient with Apify API token
 client = ApifyClient(apify_api_key)
