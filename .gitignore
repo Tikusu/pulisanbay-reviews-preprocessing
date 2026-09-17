@@ -3,6 +3,10 @@
 # Virtual environment
 .venv/
 
+# pycache
+__pycache__
+*.pyc
+
 .freebuff
 
 # dataset
