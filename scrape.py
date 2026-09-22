@@ -9,19 +9,15 @@ from dotenv import load_dotenv
 load_dotenv()
 apify_api_key = os.getenv("APIFY_API_KEY")
 
-
 # Initialize the ApifyClient with Apify API token
 client = ApifyClient(apify_api_key)
-
 
 # Prepare the Actor input
 with open("gmap_reviews_scraper_input.json", "r", encoding="utf-8") as file:
     run_input = json.load(file)
 
-
 # Run the Actor and wait for it to finish
 run = client.actor("compass/Google-Maps-Reviews-Scraper").call(run_input=run_input)
-
 
 # Save dataset to CSV
 dataset_id = run.default_dataset_id
