@@ -33,6 +33,4 @@ else:
 
 # ponytail: keep single-threaded write + in-memory list; chunked/iterative CSV stream if dataset grows large
 
-print(
-    f"💾 Check your data here: https://console.apify.com/storage/datasets/{run.default_dataset_id}"
-)
+print(f"💾 Check your data here: https://console.apify.com/storage/datasets/{run.default_dataset_id}")
