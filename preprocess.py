@@ -58,6 +58,7 @@ for r in booking_en:
         })
     review_id += 1
 
+# Write to csv
 with open(OUT, "w", newline="", encoding="utf-8") as f:
     w = csv.DictWriter(f, fieldnames=["place", "stars", "review_id", "sentence_id", "sentence"])
     w.writeheader()
