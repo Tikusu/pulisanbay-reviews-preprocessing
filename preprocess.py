@@ -45,7 +45,6 @@ for r in gmap_en:
     if r["reviewId"] in audit and audit[r["reviewId"]] != "Include":
         continue
     place = place_name(r["searchString"])
-    stars = r.get("stars", "").strip()
     origin = review_origin(r.get("reviewOrigin"))
     initial = reviewer_initial(r.get("name"))
     date = r.get("publishedAtDate", "").strip() or r.get("publishAt", "").strip()
@@ -56,7 +55,6 @@ for r in gmap_en:
         "reviewer_initial": initial,
         "review_date": date,
         "place": place,
-        "stars": stars,
         "text": text,
     })
     for j, s in enumerate(split_sentences(text)):
@@ -67,7 +65,6 @@ for r in gmap_en:
             "reviewer_initial": initial,
             "review_date": date,
             "place": place,
-            "stars": stars,
             "sentence": s,
         })
     review_id += 1
@@ -82,7 +79,6 @@ for r in booking_en:
         continue
     full_text = "\n".join(text_parts)
     place = r.get("hotelName", "").strip() or "The Pulisan"
-    stars = r.get("score", "").strip()
     origin = "Booking.com"
     initial = reviewer_initial(r.get("guestName"))
     date = r.get("reviewDate", "").strip()
@@ -92,7 +88,6 @@ for r in booking_en:
         "reviewer_initial": initial,
         "review_date": date,
         "place": place,
-        "stars": stars,
         "text": full_text,
     })
     for j, s in enumerate(split_sentences(full_text)):
@@ -103,19 +98,18 @@ for r in booking_en:
             "reviewer_initial": initial,
             "review_date": date,
             "place": place,
-            "stars": stars,
             "sentence": s,
         })
     review_id += 1
 
 # Write to csv
 with open(OUT, "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=["review_id", "sentence_id", "review_origin", "reviewer_initial", "review_date", "place", "stars", "sentence"])
+    w = csv.DictWriter(f, fieldnames=["review_id", "sentence_id", "review_origin", "reviewer_initial", "review_date", "place", "sentence"])
     w.writeheader()
     w.writerows(sentences)
 
 with open(REVIEWS_OUT, "w", newline="", encoding="utf-8") as f:
-    w = csv.DictWriter(f, fieldnames=["review_id", "review_origin", "reviewer_initial", "review_date", "place", "stars", "text"])
+    w = csv.DictWriter(f, fieldnames=["review_id", "review_origin", "reviewer_initial", "review_date", "place", "text"])
     w.writeheader()
     w.writerows(reviews)
 
@@ -125,8 +119,7 @@ assert len(reviews) == review_id and all(r["text"].strip() for r in reviews)
 assert all(r["review_origin"] in {"GMaps", "TripAdvisor", "Booking.com"} for r in reviews)
 assert all(r["reviewer_initial"] for r in reviews)
 assert all(r["review_date"] for r in reviews)
-assert len({o["stars"] for o in sentences} - {"1", "2", "3", "4", "5", "8", "9", "10", ""}) == 0
-assert any(o["place"] == "The Pulisan" and o["stars"] in {"8", "9", "10"} for o in sentences)
+assert any(o["place"] == "The Pulisan" for o in sentences)
 print(f"{len(reviews)} reviews -> {REVIEWS_OUT}")
 print(f"{len(sentences)} sentences -> {OUT}")
 print("by origin:", {o: sum(1 for r in reviews if r["review_origin"] == o) for o in {"GMaps", "TripAdvisor", "Booking.com"}})
