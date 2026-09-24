@@ -1,10 +1,10 @@
 import csv, re
 
-GMAP_SRC = "apify_dataset_bDUJcCd3WFZkyVDpn.csv"
-BOOKING_SRC = "apify_dataset_EPe3BrN01cPXzWGv1.csv"
-AUDIT = "pulisan_beach_audit_main_table.csv"
-OUT = "sentences_en.csv"
-REVIEWS_OUT = "reviews_en.csv"
+GMAP_SRC = "data/raw/apify_dataset_bDUJcCd3WFZkyVDpn.csv"
+BOOKING_SRC = "data/raw/apify_dataset_EPe3BrN01cPXzWGv1.csv"
+AUDIT = "data/pulisan-beach/pulisan_beach_audit_main_table.csv"
+OUT = "data/raw/sentences_en.csv"
+REVIEWS_OUT = "data/raw/reviews_en.csv"
 
 # reviews with an audit row are kept only when keputusan_final == 'Include'
 audit = {r["reviewId"]: r["keputusan_final"].strip()

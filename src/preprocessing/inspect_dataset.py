@@ -1,7 +1,7 @@
 import csv, re
 from collections import Counter
 
-rows = list(csv.DictReader(open("apify_dataset_bDUJcCd3WFZkyVDpn.csv", encoding="utf-8")))
+rows = list(csv.DictReader(open("data/raw/apify_dataset_bDUJcCd3WFZkyVDpn.csv", encoding="utf-8")))
 en = [r for r in rows if r["originalLanguage"] == "en" and r["text"].strip()]
 
 # ABSA needs sentence units, not reviews
