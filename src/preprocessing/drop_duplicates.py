@@ -4,8 +4,8 @@ import sys
 from collections import defaultdict
 
 TARGETS = [
-    ("sentences_en.csv", "sentences_en_clean.csv"),
-    ("reviews_en.csv", "reviews_en_clean.csv"),
+    ("data/raw/sentences_en.csv", "data/processed/sentences_en_clean.csv"),
+    ("data/raw/reviews_en.csv", "data/processed/reviews_en_clean.csv"),
 ]
 
 

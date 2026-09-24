@@ -13,8 +13,8 @@ apify_api_key = os.getenv("APIFY_API_KEY")
 client = ApifyClient(apify_api_key)
 
 # Prepare the Actor input
-with open("gmap_reviews_scraper_input.json", "r", encoding="utf-8") as file:
-    run_input = json.load(file)
+with open("config/gmap_reviews_scraper_input.json", "r", encoding="utf-8") as file:
+  run_input = json.load(file)
 
 # Run the Actor and wait for it to finish
 run = client.actor("compass/Google-Maps-Reviews-Scraper").call(run_input=run_input)
@@ -23,7 +23,7 @@ run = client.actor("compass/Google-Maps-Reviews-Scraper").call(run_input=run_inp
 dataset_id = run.default_dataset_id
 items = list(client.dataset(dataset_id).iterate_items())
 if items:
-    with open(f"apify_dataset_{dataset_id}.csv", "w", newline="", encoding="utf-8") as f:
+    with open(f"data/raw/apify_dataset_{dataset_id}.csv", "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=items[0].keys())
         writer.writeheader()
         writer.writerows(items)

@@ -1,7 +1,7 @@
 import csv
 
-SRC = "apify_dataset_bDUJcCd3WFZkyVDpn.csv"
-OUT = "pulisan_beach_reviews.csv"
+SRC = "data/raw/apify_dataset_bDUJcCd3WFZkyVDpn.csv"
+OUT = "data/pulisan-beach/pulisan_beach_reviews.csv"
 COLS = ["reviewId", "reviewOrigin", "reviewImageUrls", "text", "stars"]
 
 rows = list(csv.DictReader(open(SRC, encoding="utf-8")))
