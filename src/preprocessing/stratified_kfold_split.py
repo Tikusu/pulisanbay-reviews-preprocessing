@@ -178,7 +178,7 @@ if __name__ == "__main__":
     parser.add_argument("--input", default="data/final-corpus/analysis_units_v2_final.csv")
     parser.add_argument("--output", default="data/final-corpus/analysis_units_v2_kfold.csv")
     parser.add_argument("--log", default="data/final-corpus/seed_search_log.csv")
-    parser.add_argument("--target-seeds", type=int, default=10)
+    parser.add_argument("--target-seeds", type=int, default=5)
     parser.add_argument("--max-search", type=int, default=200)
     args = parser.parse_args()
 
