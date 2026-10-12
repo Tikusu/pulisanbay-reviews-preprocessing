@@ -6,15 +6,11 @@ def split_and_evaluate_kfold(
     output_path: str = "data/final-corpus/analysis_units_v2_kfold.csv",
     n_splits: int = 3,
     random_state: int = 42,
-    drop_na_sentiment: bool = True
+    none_label: str = "none",
 ):
     df = pd.read_csv(input_path)
-
-    if drop_na_sentiment:
-        df_target = df.dropna(subset=['sentiment']).copy().reset_index(drop=True)
-    else:
-        df_target = df.copy()
-        df_target['sentiment'] = df_target['sentiment'].fillna('none')
+    df_target = df.copy()
+    df_target["sentiment"] = df_target["sentiment"].fillna(none_label)
 
     sgkf = StratifiedGroupKFold(n_splits=n_splits, shuffle=True, random_state=random_state)
     df_target['fold'] = -1
