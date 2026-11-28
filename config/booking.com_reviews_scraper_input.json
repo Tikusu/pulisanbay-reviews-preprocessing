@@ -1,0 +1,14 @@
+{
+  "startUrls": [
+    {
+      "url": "https://www.booking.com/hotel/id/the-pulisan.html"
+    }
+  ],
+  "maxReviewsPerProperty": 0,
+  "sortBy": "relevant",
+  "scoreFilter": "all",
+  "languages": ["en"],
+  "customerType": "all",
+  "timeOfYear": "all",
+  "includeReplies": false
+}
